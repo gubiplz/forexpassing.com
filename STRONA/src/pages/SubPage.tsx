@@ -326,7 +326,7 @@ const GUARANTEES: [string, React.ReactNode][] = [
     </>,
   ],
   [
-    'Or your money back',
+    'Or your money back*',
     <>
       you take back what you paid us <strong>plus a {GUARANTEE_CREDIT} credit</strong> toward the
       next attempt. Which of the two you take is your call, not ours.

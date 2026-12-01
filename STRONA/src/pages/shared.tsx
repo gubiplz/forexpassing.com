@@ -24,6 +24,7 @@ import {
   RATING_STARS_45_SRC,
   RATING_STARS_4_SRC,
   RATING_STARS_5_SRC,
+  TOKEN_REFUND_NOTE,
   WISTIA_META_ID,
 } from '../constants'
 import { type PayoutCert } from '../data/payouts'
@@ -198,6 +199,16 @@ export function SiteFooter({
 }) {
   const year = new Date().getFullYear()
 
+  // Gwiazdka przy hasłach "money"/"refund"/"credit" — treść i powód w
+  // constants.ts (TOKEN_REFUND_NOTE, decyzja prawnika 2026-11). Stoi w stopce
+  // KAŻDEGO wariantu, żeby hasło nie zostało nigdzie bez wyjaśnienia; pełna
+  // definicja w /terms.
+  const refundNote = (
+    <p className="mm-footer-fine" style={{ margin: '0 auto' }}>
+      * {TOKEN_REFUND_NOTE} <a href="/terms">See the terms.</a>
+    </p>
+  )
+
   if (variant === 'blank') {
     return (
       <footer className="mm-footer mm-footer-blank">
@@ -216,6 +227,7 @@ export function SiteFooter({
             This website is operated by Forex Passing. It is not affiliated with, endorsed by or
             sponsored by Google LLC. Google and the Google logo are trademarks of Google LLC.
           </p>
+          {refundNote}
         </div>
       </footer>
     )
@@ -236,6 +248,7 @@ export function SiteFooter({
               <a href={href} key={href}>{label}</a>
             ))}
           </nav>
+          {refundNote}
         </div>
       </footer>
     )
@@ -274,6 +287,7 @@ export function SiteFooter({
         <p className="mm-footer-copy mm-footer-copy-center">
           © {year} Forex Passing. All rights reserved.
         </p>
+        {refundNote}
       </div>
     </footer>
   )

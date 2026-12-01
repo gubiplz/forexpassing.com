@@ -62,7 +62,7 @@ const NOT_SCARED: [string, string][] = [
 
 const SAME_GUARANTEES: string[] = [
   `Challenge failure or a breach caused by us → remedies in writing, including refunded fees plus a ${GUARANTEE_CREDIT} credit.`,
-  `${REFUND_WINDOW} refund guarantee, the same window and the same wording as the published offer.`,
+  `${REFUND_WINDOW} refund guarantee*, the same window and the same wording as the published offer.`,
   `Profit-share clarity: ${CLIENT_SPLIT} client / ${OUR_SPLIT} Forex Passing on payouts, the same structure they see at onboarding.`,
 ]
 

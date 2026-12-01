@@ -46,6 +46,18 @@ export const GUARANTEE_LINE =
   `Lose the account with us and the next evaluation is on us, or you take back every fee you paid ` +
   `us plus a ${GUARANTEE_CREDIT} credit. Your choice, for ${REFUND_WINDOW}.`
 
+// Wyjaśnienie gwiazdki przy hasłach "money" / "refund" / "credit". Prawnik
+// (rozmowa 2026-11) wprost: słowo "money"/"refund" bez wyjaśnienia sugeruje
+// zwrot w gotówce, a zwroty i nagrody idą w tokenie/kredycie na platformie prop
+// firmy, nie w pieniądzu. Hasło zostaje, ale z gwiazdką prowadzącą do tego
+// przypisu (SiteFooter w shared.tsx, na każdej stronie z tymi hasłami) i do
+// definicji w /terms (public/terms.html §5). Zmiana treści tutaj przechodzi na
+// całą stronę — nie przepisywać przypisu w JSX.
+export const TOKEN_REFUND_NOTE =
+  `"Money", "refund" and "credit" mean the equivalent of what you paid, returned as platform ` +
+  `credit or the vUSDT token used by the prop firm we work with — not a cash transfer. The ` +
+  `token has no fixed cash value and is not bought back or exchanged for money.`
+
 // Kwestionariusz → worker (routes/event.ts) lub funkcja Vercela (api/event/subscribe.js).
 export const APPLY_ENDPOINT = '/api/event/subscribe'
 // Kotwica sekcji z kartą podglądu formularza — używana przez CTA spoza /meta.
