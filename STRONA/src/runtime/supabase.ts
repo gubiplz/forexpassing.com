@@ -41,6 +41,14 @@ const arrivalQuery = new URLSearchParams(typeof window === 'undefined' ? '' : wi
 export const RESET_TOKEN_HASH =
   arrivalQuery.get('type') === 'recovery' ? (arrivalQuery.get('token_hash') ?? '') : '';
 
+// Same pattern for the "Confirm sign up" email
+// (supabase/email-templates/confirm-signup.html): /partner-portal?token_hash=…&type=email.
+// Redeeming it signs the partner in, and the dashboard then creates their partners row.
+/** One-time token from the confirm-sign-up email, still to be redeemed. Empty otherwise. */
+export const CONFIRM_TOKEN_HASH = ['email', 'signup'].includes(arrivalQuery.get('type') ?? '')
+  ? (arrivalQuery.get('token_hash') ?? '')
+  : '';
+
 /** Where the reset email sends people back to. Must be on the Supabase redirect allow-list. */
 export function resetRedirectUrl(): string {
   return `${window.location.origin}/partner-portal`;
