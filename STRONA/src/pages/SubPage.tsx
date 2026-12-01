@@ -81,7 +81,7 @@ const META: Record<ProofPageKey, Meta> = {
     eyebrow: 'Transparency · Protection · Real traders',
     title: 'We put everything',
     accent: 'in writing',
-    lead: `You shouldn't have to guess what happens if something goes wrong. Read the agreement, see how traders rate us, and know exactly how our guarantee works, including the refund guarantee* that runs for ${REFUND_WINDOW} if we don't pass or you want out.`,
+    lead: `You shouldn't have to guess what happens if something goes wrong. Read the agreement, see how traders rate us, and know exactly how our guarantee works — including the ${REFUND_WINDOW} refund guarantee* and how you can revoke access at any time.`,
     leadTone: 'alert' as const,
   },
 }
@@ -309,7 +309,7 @@ const PROMISES: [string, string][] = [
   ],
   [
     `A window of ${REFUND_WINDOW}.`,
-    `Evaluation failed, or you simply want out inside ${REFUND_WINDOW}? The guarantee clause covers both, and it is clause 5, not a footnote.`,
+    `Account lost or breached while we trade it inside ${REFUND_WINDOW}? Your choice of remedy is written into clause 5, not a footnote.`,
   ],
   [
     'Nothing starts before the rule check.',
@@ -326,17 +326,17 @@ const GUARANTEES: [string, React.ReactNode][] = [
     </>,
   ],
   [
-    'Or your money back',
+    'Or choose money back',
     <>
-      you take back what you paid us <strong>plus a {GUARANTEE_CREDIT} credit*</strong> toward the
-      next attempt. Which of the two you take is your call, not ours.
+      you receive what you paid us <strong>plus a {GUARANTEE_CREDIT} credit*</strong> toward the
+      next attempt. Which remedy you take is your call, not ours.
     </>,
   ],
   [
-    `${REFUND_WINDOW} to decide`,
+    `${REFUND_WINDOW} to claim`,
     <>
-      whether the evaluation fails or you decide you want out. The terms and the process are in the
-      written contract.
+      your remedy under clause 5 if the account is breached or lost while we manage it. And if you
+      want to stop at any time, clause 7 lets you end access on the spot.
     </>,
   ],
   [
