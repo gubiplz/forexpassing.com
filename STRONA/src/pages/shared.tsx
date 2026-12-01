@@ -24,7 +24,6 @@ import {
   RATING_STARS_45_SRC,
   RATING_STARS_4_SRC,
   RATING_STARS_5_SRC,
-  TOKEN_REFUND_NOTE,
   WISTIA_META_ID,
 } from '../constants'
 import { type PayoutCert } from '../data/payouts'
@@ -199,13 +198,12 @@ export function SiteFooter({
 }) {
   const year = new Date().getFullYear()
 
-  // Gwiazdka przy hasłach "money"/"refund"/"credit" — treść i powód w
-  // constants.ts (TOKEN_REFUND_NOTE, decyzja prawnika 2026-11). Stoi w stopce
-  // wariantów z ofertą (meta / referral / proof / wide); wariant `blank`
-  // (/google-funnel i /pay/:token) nie ma obietnic zwrotu ani linków w stopce.
+  // Gwiazdka przy hasłach "money"/"refund"/"credit" odsyła do definicji w
+  // /terms#money-meaning (public/terms.html §5). Wariant `blank` (/google-funnel
+  // i /pay/:token) nie ma obietnic zwrotu ani linków w stopce.
   const refundNote = (
     <p className="mm-footer-fine" style={{ margin: '0 auto' }}>
-      * {TOKEN_REFUND_NOTE} <a href="/terms#money-meaning">See the terms.</a>
+      * <a href="/terms#money-meaning">See the terms.</a>
     </p>
   )
 
@@ -287,7 +285,7 @@ export function SiteFooter({
           © {year} Forex Passing. All rights reserved.
         </p>
         <p className="mm-footer-fine" style={{ margin: '14px auto 0' }}>
-          * {TOKEN_REFUND_NOTE} <a href="/terms#money-meaning">See the terms.</a>
+          * <a href="/terms#money-meaning">See the terms.</a>
         </p>
       </div>
     </footer>
