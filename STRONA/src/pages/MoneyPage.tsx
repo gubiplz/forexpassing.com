@@ -560,7 +560,7 @@ export function MoneyPage() {
               detail="We buy it, at the same size, and trade it under the same agreement. That is clause 5(c), not a line on a landing page."
             />
             <CheckRow
-              title={`Or take your money back, plus a ${GUARANTEE_CREDIT} service credit.`}
+              title={`Or take your money back, plus a ${GUARANTEE_CREDIT} service credit*.`}
               detail="Your choice, not ours. A losing evaluation that stayed inside the firm's rules is not a breach; markets do that, and no service can promise otherwise."
             />
             <CheckRow
@@ -807,7 +807,7 @@ export function MoneyPage() {
               <p>
                 If we lose the account on our own rule breach →{' '}
                 <span className="mm-teal">
-                  you get back every fee you paid us, plus {GUARANTEE_CREDIT} on top.
+                  you get back every fee you paid us, plus {GUARANTEE_CREDIT} on top.*
                 </span>
               </p>
               <p>

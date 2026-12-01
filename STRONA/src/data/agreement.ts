@@ -161,6 +161,10 @@ export const AGREEMENT: Agreement = {
           type: 'paragraph',
           text: 'Where the issuing firm operates a partner arrangement with the Company, the Company shall make the resulting discount available to the Client at the point of purchase. That discount is granted and applied by the firm; it is not a payment made by the Company and creates no obligation on the Company where the firm withdraws it.',
         },
+        {
+          type: 'paragraph',
+          text: 'Any refund or credit referred to in this Section — including the remedies at (a) and (b) and any service credit — is issued as store credit (service credit toward purchasing a challenge or evaluation) or in the vUSDT token used by the issuing proprietary trading firm, and not as a transfer of cash. Neither store credit nor the vUSDT token has cash value, and neither is redeemable, bought back or exchanged for cash by the Company.',
+        },
       ],
     },
 

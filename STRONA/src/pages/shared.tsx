@@ -198,6 +198,15 @@ export function SiteFooter({
 }) {
   const year = new Date().getFullYear()
 
+  // Gwiazdka przy hasłach "money"/"refund"/"credit" odsyła do definicji w
+  // /terms#money-meaning (public/terms.html §5). Wariant `blank` (/google-funnel
+  // i /pay/:token) nie ma obietnic zwrotu ani linków w stopce.
+  const refundNote = (
+    <p className="mm-footer-fine" style={{ margin: '0 auto' }}>
+      * <a href="/terms#money-meaning">See the terms.</a>
+    </p>
+  )
+
   if (variant === 'blank') {
     return (
       <footer className="mm-footer mm-footer-blank">
@@ -236,6 +245,7 @@ export function SiteFooter({
               <a href={href} key={href}>{label}</a>
             ))}
           </nav>
+          {refundNote}
         </div>
       </footer>
     )
@@ -273,6 +283,9 @@ export function SiteFooter({
 
         <p className="mm-footer-copy mm-footer-copy-center">
           © {year} Forex Passing. All rights reserved.
+        </p>
+        <p className="mm-footer-fine" style={{ margin: '14px auto 0' }}>
+          * <a href="/terms#money-meaning">See the terms.</a>
         </p>
       </div>
     </footer>

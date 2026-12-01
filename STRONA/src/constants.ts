@@ -44,7 +44,12 @@ export const EVAL_DISCOUNT_NOTE = 'through our partner link, sent once you are a
 // okno = REFUND_WINDOW. Zmiana tego zdania bez zmiany §5 robi z niego kłamstwo.
 export const GUARANTEE_LINE =
   `Lose the account with us and the next evaluation is on us, or you take back every fee you paid ` +
-  `us plus a ${GUARANTEE_CREDIT} credit. Your choice, for ${REFUND_WINDOW}.`
+  `us plus a ${GUARANTEE_CREDIT} credit*. Your choice, for ${REFUND_WINDOW}.`
+
+// Gwiazdka przy hasłach "money" / "refund" / "credit" odsyła do definicji w
+// /terms#money-meaning (public/terms.html §5): zwrot/kredyt to store credit
+// (service credit na zakup challenge'u) lub token vUSDT, nie gotówka.
+// Link "* See the terms." stoi w stopce w SiteFooter (shared.tsx).
 
 // Kwestionariusz → worker (routes/event.ts) lub funkcja Vercela (api/event/subscribe.js).
 export const APPLY_ENDPOINT = '/api/event/subscribe'
