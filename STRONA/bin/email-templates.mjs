@@ -11,11 +11,14 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { partnerResetTemplate } from '../api/_lib/emails.js';
+import { partnerConfirmTemplate, partnerResetTemplate } from '../api/_lib/emails.js';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'supabase', 'email-templates');
 
-const TEMPLATES = [['reset-password.html', 'Reset password', partnerResetTemplate()]];
+const TEMPLATES = [
+  ['reset-password.html', 'Reset password', partnerResetTemplate()],
+  ['confirm-signup.html', 'Confirm sign up', partnerConfirmTemplate()],
+];
 
 await mkdir(OUT, { recursive: true });
 for (const [file, slot, { subject, html }] of TEMPLATES) {

@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { CONTACT_EMAIL, telegramWith } from '../constants'
 import {
   ARRIVED_FROM_RESET,
+  CONFIRM_TOKEN_HASH,
   fetchReferrals,
   fetchStats,
   PORTAL_ENABLED,
@@ -42,6 +43,7 @@ export function PartnerPortal() {
   // address was read before this module saw it.
   const [recovering, setRecovering] = useState(ARRIVED_FROM_RESET)
   const [linkFailed, setLinkFailed] = useState(RESET_LINK_FAILED)
+  const [confirmFailed, setConfirmFailed] = useState(false)
 
   useEffect(() => {
     track('ViewContent', 'view_content', { content_name: 'Partner portal' })
@@ -58,6 +60,13 @@ export function PartnerPortal() {
         const { error } = await client.auth.verifyOtp({ token_hash: RESET_TOKEN_HASH, type: 'recovery' })
         if (error) setLinkFailed(true)
         else setRecovering(true)
+      } else if (CONFIRM_TOKEN_HASH) {
+        // Confirm-sign-up link: single-use too, so out of the address bar first.
+        // Success signs them in and the dashboard takes over from there.
+        window.history.replaceState(null, '', window.location.pathname)
+        const { error } = await client.auth.verifyOtp({ token_hash: CONFIRM_TOKEN_HASH, type: 'email' })
+        if (error) setConfirmFailed(true)
+        else track('PartnerSignup', 'sign_up', { method: 'password' }, true)
       }
       // Only now: before verifyOtp settles there is no session yet, and the
       // page would flash the sign-in card at someone who just clicked a link.
@@ -106,7 +115,7 @@ export function PartnerPortal() {
           ) : signedIn ? (
             <Dashboard />
           ) : (
-            <AuthCard linkFailed={linkFailed} />
+            <AuthCard linkFailed={linkFailed} confirmFailed={confirmFailed} />
           )}
         </div>
       </section>
@@ -143,16 +152,21 @@ function NotConfigured() {
  * Sign in / create account
  * ------------------------------------------------------------------------ */
 
-function AuthCard({ linkFailed }: { linkFailed: boolean }) {
+function AuthCard({ linkFailed, confirmFailed }: { linkFailed: boolean; confirmFailed: boolean }) {
   // A dead reset link lands here signed out: go straight to the reset form and
   // say why, instead of a sign-up form that looks like nothing happened.
-  const [mode, setMode] = useState<Mode>(linkFailed ? 'reset' : 'signup')
+  // A dead confirmation link goes to sign-in: the address may already be confirmed.
+  const [mode, setMode] = useState<Mode>(linkFailed ? 'reset' : confirmFailed ? 'signin' : 'signup')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(
-    linkFailed ? 'That reset link has expired or was already used. Send yourself a new one.' : '',
+    linkFailed
+      ? 'That reset link has expired or was already used. Send yourself a new one.'
+      : confirmFailed
+        ? 'That confirmation link has expired or was already used. Sign in below. If the address is not confirmed yet, sign up again with the same email to get a new link.'
+        : '',
   )
   const [notice, setNotice] = useState('')
 

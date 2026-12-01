@@ -440,6 +440,49 @@ export function notQualifiedEmail({ name }) {
  * bin/email-templates.mjs renders it to supabase/email-templates/; that file is
  * what goes into Authentication → Emails → Reset password whenever this changes.
  */
+// Supabase "Confirm sign up" template. Same token_hash pattern as the reset link
+// below: the link stays on our domain and the portal redeems it with verifyOtp,
+// so mail scanners cannot spend the one-time token on a supabase.co address.
+export function partnerConfirmTemplate() {
+  const link = '{{ .SiteURL }}/partner-portal?token_hash={{ .TokenHash }}&type=email';
+
+  const body = `
+    <p style="margin:0 0 26px;">Hi,</p>
+
+    <p style="margin:0 0 30px;color:${SUBTLE};font-size:17px;line-height:1.55;">
+      Thanks for opening a ${BRAND} partner account for
+      <span style="color:${INK};font-weight:600;">{{ .Email }}</span>. Confirm the address below
+      and you will land straight on your dashboard with your referral link.
+    </p>
+
+    ${button('Confirm my email', link)}
+
+    <p style="margin:18px 0 0;color:${FAINT};font-size:14px;line-height:1.5;text-align:center;">
+      The link works once and expires after 24 hours.
+    </p>
+
+    ${hairline(30)}
+
+    <p style="margin:0 0 14px;color:${FAINT};font-size:13px;line-height:1.6;">
+      Did not sign up? Ignore this email. Without the confirmation the account stays inactive.
+    </p>
+
+    <p style="margin:0;color:${FAINT};font-size:13px;line-height:1.6;word-break:break-all;">
+      Button not working? Paste this into your browser:<br />
+      <a href="${link}" style="color:${ACCENT};text-decoration:none;">${link}</a>
+    </p>`;
+
+  return {
+    subject: `Confirm your ${BRAND} partner account`,
+    html: shell({
+      eyebrow: 'Partner portal',
+      heading: 'Confirm your email.',
+      intro: 'One click and your partner account is live.',
+      body,
+    }),
+  };
+}
+
 export function partnerResetTemplate() {
   const link = '{{ .SiteURL }}/partner-portal?token_hash={{ .TokenHash }}&type=recovery';
 
