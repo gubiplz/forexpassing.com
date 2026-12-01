@@ -81,7 +81,7 @@ const META: Record<ProofPageKey, Meta> = {
     eyebrow: 'Transparency · Protection · Real traders',
     title: 'We put everything',
     accent: 'in writing',
-    lead: `You shouldn't have to guess what happens if something goes wrong. Read the agreement, see how traders rate us, and know exactly how our guarantee works, including the refund guarantee that runs for ${REFUND_WINDOW} if we don't pass or you want out.`,
+    lead: `You shouldn't have to guess what happens if something goes wrong. Read the agreement, see how traders rate us, and know exactly how our guarantee works, including the refund guarantee* that runs for ${REFUND_WINDOW} if we don't pass or you want out.`,
     leadTone: 'alert' as const,
   },
 }
@@ -328,7 +328,7 @@ const GUARANTEES: [string, React.ReactNode][] = [
   [
     'Or your money back*',
     <>
-      you take back what you paid us <strong>plus a {GUARANTEE_CREDIT} credit</strong> toward the
+      you take back what you paid us <strong>plus a {GUARANTEE_CREDIT} credit*</strong> toward the
       next attempt. Which of the two you take is your call, not ours.
     </>,
   ],

@@ -201,11 +201,11 @@ export function SiteFooter({
 
   // Gwiazdka przy hasłach "money"/"refund"/"credit" — treść i powód w
   // constants.ts (TOKEN_REFUND_NOTE, decyzja prawnika 2026-11). Stoi w stopce
-  // KAŻDEGO wariantu, żeby hasło nie zostało nigdzie bez wyjaśnienia; pełna
-  // definicja w /terms.
+  // wariantów z ofertą (meta / referral / proof / wide); wariant `blank`
+  // (/google-funnel i /pay/:token) nie ma obietnic zwrotu ani linków w stopce.
   const refundNote = (
     <p className="mm-footer-fine" style={{ margin: '0 auto' }}>
-      * {TOKEN_REFUND_NOTE} <a href="/terms">See the terms.</a>
+      * {TOKEN_REFUND_NOTE} <a href="/terms#money-meaning">See the terms.</a>
     </p>
   )
 
@@ -227,7 +227,6 @@ export function SiteFooter({
             This website is operated by Forex Passing. It is not affiliated with, endorsed by or
             sponsored by Google LLC. Google and the Google logo are trademarks of Google LLC.
           </p>
-          {refundNote}
         </div>
       </footer>
     )
@@ -287,7 +286,9 @@ export function SiteFooter({
         <p className="mm-footer-copy mm-footer-copy-center">
           © {year} Forex Passing. All rights reserved.
         </p>
-        {refundNote}
+        <p className="mm-footer-fine" style={{ margin: '14px auto 0' }}>
+          * {TOKEN_REFUND_NOTE} <a href="/terms#money-meaning">See the terms.</a>
+        </p>
       </div>
     </footer>
   )
