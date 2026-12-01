@@ -47,9 +47,9 @@ export const GUARANTEE_LINE =
   `us plus a ${GUARANTEE_CREDIT} credit*. Your choice, for ${REFUND_WINDOW}.`
 
 // Gwiazdka przy hasłach "money" / "refund" / "credit" odsyła do definicji w
-// /terms#money-meaning (public/terms.html §5): zwrot/kredyt to store credit
-// (service credit na zakup challenge'u) lub token vUSDT, nie gotówka.
-// Link "* See the terms." stoi w stopce w SiteFooter (shared.tsx).
+// /terms (public/terms.html §5): zwrot/kredyt to store credit (service credit
+// na zakup challenge'u) lub token vUSDT, nie gotówka. Link "* See the terms"
+// stoi w stopce w SiteFooter (shared.tsx).
 
 // Kwestionariusz → worker (routes/event.ts) lub funkcja Vercela (api/event/subscribe.js).
 export const APPLY_ENDPOINT = '/api/event/subscribe'

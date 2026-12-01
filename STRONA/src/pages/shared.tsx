@@ -199,12 +199,12 @@ export function SiteFooter({
   const year = new Date().getFullYear()
 
   // Gwiazdka przy hasłach "money"/"refund"/"credit" odsyła do definicji w
-  // /terms#money-meaning (public/terms.html §5), obok link do /privacy.
+  // /terms (public/terms.html §5), obok link do /privacy.
   // Wariant `blank` (/google-funnel i /pay/:token) nie ma obietnic zwrotu ani
   // linków w stopce.
   const refundNote = (
     <p className="mm-footer-fine" style={{ margin: '0 auto' }}>
-      * <a href="/terms#money-meaning">See the terms</a> · <a href="/privacy">Privacy Policy</a>
+      * <a href="/terms">See the terms</a> · <a href="/privacy">Privacy Policy</a>
     </p>
   )
 
@@ -286,7 +286,7 @@ export function SiteFooter({
           © {year} Forex Passing. All rights reserved.
         </p>
         <p className="mm-footer-fine" style={{ margin: '14px auto 0' }}>
-          * <a href="/terms#money-meaning">See the terms</a> · <a href="/privacy">Privacy Policy</a>
+          * <a href="/terms">See the terms</a> · <a href="/privacy">Privacy Policy</a>
         </p>
       </div>
     </footer>
