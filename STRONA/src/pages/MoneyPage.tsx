@@ -807,7 +807,7 @@ export function MoneyPage() {
               <p>
                 If we lose the account on our own rule breach →{' '}
                 <span className="mm-teal">
-                  you get back every fee you paid us, plus {GUARANTEE_CREDIT} on top.*
+                  you get back every fee you paid us, plus {GUARANTEE_CREDIT} on top*.
                 </span>
               </p>
               <p>
