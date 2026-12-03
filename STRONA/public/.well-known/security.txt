@@ -1,0 +1,4 @@
+Contact: mailto:contact@forexpassing.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, pl
+Canonical: https://forexpassing.com/.well-known/security.txt
