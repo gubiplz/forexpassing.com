@@ -5,7 +5,11 @@
   "redirects": [
     { "source": "/regulamin", "destination": "/terms", "permanent": true },
     { "source": "/polityka-prywatnosci", "destination": "/privacy", "permanent": true },
-    { "source": "/affiliate", "destination": "/partner-portal", "permanent": false }
+    { "source": "/affiliate", "destination": "/", "permanent": false },
+    { "source": "/referral-program", "destination": "/", "permanent": false },
+    { "source": "/referral-program.html", "destination": "/", "permanent": false },
+    { "source": "/partner-portal", "destination": "/", "permanent": false },
+    { "source": "/partner-portal.html", "destination": "/", "permanent": false }
   ],
   "rewrites": [
     {
