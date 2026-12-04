@@ -605,9 +605,8 @@ html{scroll-behavior:smooth}
 
 /* Checklist beside the summary card. The right column is pinned to the card's
    own max-width so the gap between them stays put instead of growing with the
-   viewport. The card stays centred against the list: in two columns they are
-   close in height, and in one column (981-1180px) the leftover splits above and
-   below instead of dropping underneath as one hole. */
+   viewport. The card stays centred against the list, so whatever height is
+   left over splits above and below it instead of dropping underneath. */
 .mm-control-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;align-items:center;margin-top:32px}
 .mm-control-grid .mm-checks{max-width:none;margin:0}
 .mm-control-grid .mm-terms-slot{margin:0}
@@ -615,7 +614,7 @@ html{scroll-behavior:smooth}
    miała po prawej dziurę. Siedem kart = cztery rzędy, a ostatnia (nieparzysta)
    bierze całą szerokość, żeby nie zostawiać pustej komórki. Karty w rzędzie
    mają równą wysokość (stretch), więc krawędzie się nie schodkują. */
-@media(min-width:1181px){
+@media(min-width:981px){
   .mm-control-grid .mm-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .mm-control-grid .mm-checks>:last-child:nth-child(odd){grid-column:1/-1}
 }

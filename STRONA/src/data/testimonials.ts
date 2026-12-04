@@ -36,9 +36,9 @@ export type Testimonial = {
   poster: string
   name: string
   /**
-   * Rendered as "$5,100 PAID". Leave at 0 when the clip names no figure — the
-   * pill then does not render at all. Putting a number here that the speaker
-   * never said turns a quote into a claim nobody made.
+   * Amount the speaker names in the clip. Not rendered on the card any more
+   * (the "$X PAID" pill was removed); kept as data. Leave at 0 when the clip
+   * names no figure — a number the speaker never said is a claim nobody made.
    */
   payoutUsd: number
   /** Short uppercase context line, parts separated by · in the layout. */

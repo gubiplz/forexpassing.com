@@ -773,10 +773,9 @@ export function TestimonialCard({ testimonial: t }: { testimonial: Testimonial }
         ) : (
           <>
             <span className="mm-testi-name">{t.name}</span>
-            {/* Bez gwiazdek. Karta klipu niesie kwotę wypłaty i całą historię —
-                ocena była tu ozdobą, a nie dowodem, i konkurowała z kwotą o
-                uwagę. Gwiazdki zostają tam, gdzie coś znaczą: w opiniach
-                pisanych. */}
+            {/* Bez gwiazdek i bez plakietki z kwotą wypłaty (usunięta decyzją
+                usera). Karta niesie imię, tagi i historię. Gwiazdki zostają
+                tylko w opiniach pisanych. */}
             <span className="mm-testi-tags">{t.tags.join(' · ')}</span>
             <p className="mm-testi-story">{t.story}</p>
           </>
