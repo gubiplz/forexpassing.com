@@ -17,7 +17,7 @@
 import { useEffect, useState } from 'react'
 import { BorderBeam } from 'border-beam'
 import { ThinkingOrb } from 'thinking-orbs'
-import { CONTACT_EMAIL, PARTNER_FIRM, TELEGRAM_HREF } from '../constants'
+import { CONTACT_EMAIL, PARTNER_FIRM, PARTNER_FIRM_HREF, TELEGRAM_HREF } from '../constants'
 import { SiteFooter, TopBar } from './shared'
 
 type Zamowienie = {
@@ -73,6 +73,7 @@ export function PayPage({ token }: { token: string }) {
   const [stan, setStan] = useState<Stan>({ k: 'loading' })
   const [otwieram, setOtwieram] = useState(false)
   const [blad, setBlad] = useState('')
+  const [zgoda, setZgoda] = useState(false)
 
   useEffect(() => {
     let zywe = true
@@ -102,7 +103,11 @@ export function PayPage({ token }: { token: string }) {
     setOtwieram(true)
     setBlad('')
     try {
-      const r = await fetch(`/api/pay/${encodeURIComponent(token)}`, { method: 'POST' })
+      const r = await fetch(`/api/pay/${encodeURIComponent(token)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consent_terms: zgoda }),
+      })
       const d = await r.json().catch(() => ({}))
       if (!r.ok || !d.checkout_url) {
         setBlad(
@@ -294,10 +299,32 @@ export function PayPage({ token }: { token: string }) {
                 is the name you will see on your card statement and on the receipt.
               </p>
 
+              {/* Zakup to umowa z prop firmą, więc deklaracja i dokumenty są JEJ —
+                  to samo zdanie co na jej stronie /pay (legal.DECLARATIONS w PTF).
+                  Zgoda idzie do PTF przez api/pay/[token].js i tam zostaje zapisana
+                  przy zamówieniu (consent_records, „partner page”). */}
+              <label className="mm-pay-consent">
+                <input
+                  type="checkbox"
+                  checked={zgoda}
+                  onChange={e => setZgoda(e.target.checked)}
+                />
+                <span>
+                  I agree to the <a href={`${PARTNER_FIRM_HREF}/terms`} target="_blank" rel="noopener">Terms</a>{' '}
+                  and <a href={`${PARTNER_FIRM_HREF}/refund-policy`} target="_blank" rel="noopener">Refund Policy</a>.
+                  I understand that evaluations are simulated and rewards are not guaranteed, and I have
+                  read the <a href={`${PARTNER_FIRM_HREF}/risk-disclosure`} target="_blank" rel="noopener">Risk Disclosure</a>.
+                  <small>
+                    Payment data processed per {PARTNER_FIRM}&rsquo;s{' '}
+                    <a href={`${PARTNER_FIRM_HREF}/privacy`} target="_blank" rel="noopener">Privacy Policy</a>.
+                  </small>
+                </span>
+              </label>
+
               <button
                 className="mm-btn mm-btn-lg mm-btn-full"
                 onClick={doKasy}
-                disabled={otwieram}
+                disabled={otwieram || !zgoda}
               >
                 {otwieram ? (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
@@ -362,6 +389,10 @@ const CSS = `
 .mm-pay-who{font-size:14px;color:var(--mut);margin:0 0 18px;line-height:1.55}
 .mm-pay-who b{color:var(--txt)}
 .mm-pay-err{margin-top:14px;font-size:14px;color:var(--red);text-align:center}
+.mm-pay-consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:13px;line-height:1.55;color:var(--mut);cursor:pointer}
+.mm-pay-consent input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:var(--teal);cursor:pointer}
+.mm-pay-consent a{color:var(--teal);font-weight:600}
+.mm-pay-consent small{display:block;margin-top:4px;font-size:12px}
 .mm-pay-note{margin-top:16px;font-size:13px;color:var(--mut);text-align:center;line-height:1.6}
 .mm-pay-note a{color:var(--teal);font-weight:600}
 .mm-pay-done{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;
