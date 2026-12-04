@@ -151,18 +151,20 @@ export const FOOTER_LINKS: [string, string][] = [
   ['Home', '/'],
   ['About Us', '/about-us'],
   ['Forex Passing Meta', '/meta'],
-  ['Referral Program', '/referral-program'],
+  // Referral Program wyłączony na razie (decyzja usera 2026-12-04): strona i
+  // /partner-portal przekierowują na / w vercel.json. Włączenie = przywróć
+  // link tutaj, w META_LINKS, SafePage.tsx, bin/footer.html, public/*.html
+  // i usuń przekierowania.
   ['Contract', '/contract'],
 ]
 
-// The four proof pages, in the order the offer page lists them, plus the
-// referral programme.
+// The four proof pages, in the order the offer page lists them. Referral
+// Program is switched off for now (see FOOTER_LINKS).
 const META_LINKS: [string, string][] = [
   ['Client Payouts', '/payouts'],
   ['Past Performance', '/past-performance'],
   ['Reviews', '/reviews'],
   ['Contract', '/contract'],
-  ['Referral Program', '/referral-program'],
 ]
 
 // The three proof pages link only to each other — Contract is deliberately not

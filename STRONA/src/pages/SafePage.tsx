@@ -155,7 +155,6 @@ export function SafePage() {
               <a href="#top">Home</a>
               <a href="/about-us">About Us</a>
               <a href="/meta">Forex Passing Meta</a>
-              <a href="/referral-program">Referral Program</a>
               <a href="/contract">Contract</a>
             </div>
 
