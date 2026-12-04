@@ -163,7 +163,7 @@ export const AGREEMENT: Agreement = {
         },
         {
           type: 'paragraph',
-          text: 'Any refund or credit referred to in this Section — including the remedies at (a) and (b) and any service credit — is issued as store credit (service credit toward purchasing a challenge or evaluation) or in the vUSDT token used by the issuing proprietary trading firm, and not as a transfer of cash. Neither store credit nor the vUSDT token has cash value, and neither is redeemable, bought back or exchanged for cash by the Company.',
+          text: 'Any refund or credit referred to in this Section — including the remedies at (a) and (b) and any service credit — is issued as store credit (service credit toward purchasing a challenge or evaluation at a proprietary trading firm the Company works with), and not as a transfer of cash. Store credit has no cash value and is not redeemable, bought back or exchanged for cash by the Company.',
         },
       ],
     },

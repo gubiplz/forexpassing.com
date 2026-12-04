@@ -155,12 +155,14 @@ export const FOOTER_LINKS: [string, string][] = [
   ['Contract', '/contract'],
 ]
 
-// The four proof pages, in the order the offer page lists them.
+// The four proof pages, in the order the offer page lists them, plus the
+// referral programme.
 const META_LINKS: [string, string][] = [
   ['Client Payouts', '/payouts'],
   ['Past Performance', '/past-performance'],
   ['Reviews', '/reviews'],
   ['Contract', '/contract'],
+  ['Referral Program', '/referral-program'],
 ]
 
 // The three proof pages link only to each other — Contract is deliberately not
@@ -520,24 +522,6 @@ export function ReviewCard({ review }: { review: Review }) {
 }
 
 /**
- * The rating badge above the reviews, on both /meta and /reviews.
- *
- * Pasek gwiazdek pokazuje PIĘĆ PEŁNYCH, a nie 4,5 z grafiki źródłowej: pod
- * spodem leci „Rated 4.9 out of 5", a 4,9 zaokrągla się do pięciu. Ocena jest tu
- * na sztywno, bo to jedna, deklarowana ocena firmy — stopniowanie dotyczy
- * pojedynczych opinii, nie plakietki.
- */
-export function ReviewBadge({ onDark = false }: { onDark?: boolean } = {}) {
-  return (
-    <div className={onDark ? 'mm-rev-badge is-on-dark' : 'mm-rev-badge'}>
-      <span className="mm-rev-badge-stars">
-        <RatingStars rating={5} alt="" />
-      </span>
-    </div>
-  )
-}
-
-/**
  * "Tap for sound" nad autostartującym klipem — na /meta i na /thank-you, więc
  * stoi tutaj.
  *
@@ -789,16 +773,9 @@ export function TestimonialCard({ testimonial: t }: { testimonial: Testimonial }
         ) : (
           <>
             <span className="mm-testi-name">{t.name}</span>
-            {/* Bez gwiazdek. Karta klipu niesie kwotę wypłaty i całą historię —
-                ocena była tu ozdobą, a nie dowodem, i konkurowała z kwotą o
-                uwagę. Gwiazdki zostają tam, gdzie coś znaczą: w opiniach
-                pisanych i w plakietce. */}
-            {/* Nie każdy klip podaje kwotę. Plakietka cytuje to, co pada w
-                nagraniu, więc gdy nagranie mówi tylko "zapłacili szybko",
-                zostaje bez niej — dopisanie liczby byłoby wymyśleniem dowodu. */}
-            {t.payoutUsd > 0 && (
-              <span className="mm-testi-paid">${t.payoutUsd.toLocaleString('en-US')} PAID</span>
-            )}
+            {/* Bez gwiazdek i bez plakietki z kwotą wypłaty (usunięta decyzją
+                usera). Karta niesie imię, tagi i historię. Gwiazdki zostają
+                tylko w opiniach pisanych. */}
             <span className="mm-testi-tags">{t.tags.join(' · ')}</span>
             <p className="mm-testi-story">{t.story}</p>
           </>

@@ -48,7 +48,7 @@ export const GUARANTEE_LINE =
 
 // Gwiazdka przy hasłach "money" / "refund" / "credit" odsyła do definicji w
 // /terms (public/terms.html §5): zwrot/kredyt to store credit (service credit
-// na zakup challenge'u) lub token vUSDT, nie gotówka. Link "* See the terms"
+// na zakup challenge'u w prop firmie, z którą współpracujemy), nie gotówka. Link "* See the terms"
 // stoi w stopce w SiteFooter (shared.tsx).
 
 // Kwestionariusz → worker (routes/event.ts) lub funkcja Vercela (api/event/subscribe.js).
@@ -129,9 +129,9 @@ export const TRUSTPILOT_HREF = 'https://www.trustpilot.com/review/forexpassing.c
 //
 // UWAGA NA ZIELEŃ: kafle mają #00b67a, a sekcja .mm-reviews tło var(--teal)
 // #15803d. To kontrast ~1,9:1 i pasek rozpływa się w tle — niosą go wtedy same
-// białe gwiazdki. Dlatego na ciemnym CSS podkłada mu biały talerzyk
-// (.mm-rev-badge.is-on-dark .mm-rev-badge-stars). Przy przenoszeniu paska na
-// nowe tło sprawdź to samo: zielony na zielonym znika.
+// białe gwiazdki. Pasek stoi dziś tylko na białych kartach opinii (plakietka
+// nad sekcją opinii została usunięta). Przy przenoszeniu paska na nowe tło
+// sprawdź to: zielony na zielonym znika.
 //
 // Wariantu 4,5 NIE używamy pod plakietką, mimo że taka przyszła grafika
 // źródłowa. Strona pięć razy mówi „Rated 4.9 out of 5", a Trustpilot rysuje
