@@ -26,15 +26,13 @@ import {
   APPLY_ANCHOR,
 } from '../constants'
 import { FAQ } from '../data/faq'
-import { PAYOUT_CERTS, PAYOUT_TOTALS } from '../data/payouts'
+import { PAYOUT_CERTS } from '../data/payouts'
 import { TESTIMONIALS } from '../data/testimonials'
 import {
   AutoScroller,
   CertCard,
-  TokenAmount,
   HeroVsl,
   REVIEWS,
-  ReviewBadge,
   ReviewCard,
   SiteFooter,
   TermsCard,
@@ -506,14 +504,6 @@ export function MoneyPage() {
           <div className="mm-price-proof" role="list" aria-label="Proof">
             <span className="mm-price-proof-item" role="listitem"><strong>4.9/5</strong> from 500+ traders</span>
             <span className="mm-price-proof-sep" aria-hidden="true" />
-            {PAYOUT_TOTALS && (
-              <>
-                <span className="mm-price-proof-item" role="listitem">
-                  <strong><TokenAmount value={PAYOUT_TOTALS.totalUsd} /></strong> released at {PARTNER_FIRM}
-                </span>
-                <span className="mm-price-proof-sep" aria-hidden="true" />
-              </>
-            )}
             <span className="mm-price-proof-item" role="listitem"><strong>{CLIENT_SPLIT}/{OUR_SPLIT}</strong> split, paid after payout</span>
           </div>
 
@@ -535,7 +525,6 @@ export function MoneyPage() {
       <section className="mm-reviews mm-reveal" id="reviews">
         <div className="mm-wrap">
           <h2 className="mm-h2 mm-center mm-reviews-h">OUR VERIFIED REVIEWS</h2>
-          <ReviewBadge onDark />
           <p className="mm-reviews-sub">Rated <strong>4.9</strong> out of 5 based on <strong>500+</strong> reviews</p>
         </div>
         {reviewRows.map((row, ri) => (

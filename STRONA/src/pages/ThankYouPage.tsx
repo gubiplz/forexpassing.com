@@ -46,7 +46,6 @@ import { fillSpots, nextEtMidnight, nextSpotsChange, spotsAt, SPOTS_TOKEN } from
 import {
   AutoScroller,
   REVIEWS,
-  ReviewBadge,
   ReviewCard,
   SiteFooter,
   SoundGate,
@@ -149,8 +148,7 @@ function OfferCountdown() {
 /**
  * A picture we do not have yet. Renders the exact rectangle the artwork will
  * occupy, so dropping the file in later moves nothing on the page — the same
- * reason ReviewBadge reserves its height and the country flag in the
- * application carries an explicit 20×15 box.
+ * reason the country flag in the application carries an explicit 20×15 box.
  */
 function ImageSlot({
   src,
@@ -697,7 +695,6 @@ export function ThankYouPage() {
                 <Ico k="award" className="mm-typ-col-ico" />
                 <h3 className="mm-typ-col-h">WHAT YOU'RE JOINING</h3>
               </div>
-              <ReviewBadge />
               <div className="mm-typ-proof">
                 {PROOF.map((r) => (
                   <div className="mm-typ-proof-row" key={r.k}>
@@ -833,7 +830,6 @@ export function ThankYouPage() {
       <section className="mm-reviews mm-reveal">
         <div className="mm-wrap">
           <h2 className="mm-h2 mm-center mm-reviews-h">OUR VERIFIED REVIEWS</h2>
-          <ReviewBadge onDark />
           <p className="mm-reviews-sub">
             Rated <strong>4.9</strong> out of 5 based on <strong>500+</strong> reviews
           </p>

@@ -36,7 +36,6 @@ import {
   CertCard,
   TokenAmount,
   REVIEWS,
-  ReviewBadge,
   ReviewCard,
   WRITTEN_REVIEWS,
   SiteFooter,
@@ -270,7 +269,6 @@ function Reviews() {
 
         <div className="mm-sub-block">
           <h2 className="mm-h2 mm-center">WRITTEN REVIEWS</h2>
-          <ReviewBadge />
           <p className="mm-reviews-sub mm-center">
             Rated <strong>4.9</strong> out of 5 based on <strong>500+</strong> reviews
           </p>

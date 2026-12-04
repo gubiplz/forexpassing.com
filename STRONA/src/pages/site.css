@@ -432,26 +432,6 @@ html{scroll-behavior:smooth}
 .mm-reviews-sub{text-align:center;font-size:clamp(15px,2vw,18px);opacity:.9}
 .mm-reviews-sub strong{font-weight:800}
 
-/* Rating badge — a centred star bar above the reviews. Wyśrodkowane w kolumnie,
-   żeby siadło pod nagłówkiem, a nie przy lewej krawędzi. */
-.mm-rev-badge{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;margin:16px 0 14px}
-.mm-rev-badge-stars{display:block;line-height:0}
-.mm-rev-badge-stars .mm-stars{height:24px}
-/* Jedyne miejsce, w którym plakietka różni się między tłami. Kafle #00b67a mają
-   wobec tła sekcji #15803d kontrast ~1,9:1 — bez tego pasek rozpływa się w
-   zieleni i zostają z niego same białe gwiazdki.
-
-   Pigułka, a nie obwódka kafli. Obwódka per kafel (cztery drop-shadow po osiach)
-   działała technicznie, ale obrysowany kafel czyta się jako kanciasty — na
-   zaokrąglonej pigułce ten sam pasek wygląda miękko. Odstęp jest tu ciasny
-   celowo: pigułka ma być podkładką pod gwiazdki, nie osobnym kafelkiem, więc
-   nie ma marginesu ani mocnego cienia.
-
-   Promień 8 przy wysokości 28 px. Górna granica to ~9: wyżej łuk narożnika
-   wchodzi na skrajny kafel i przycina mu róg, bo pigułka jest bardzo ciasna.
-   Zwiększając promień, zwiększ razem z nim padding boczny. */
-.mm-rev-badge.is-on-dark .mm-rev-badge-stars{background:#fff;border-radius:8px;padding:2px 5px;
-  box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .mm-reviews .mm-scroller-rev{margin:34px 0 0}
 .mm-reviews .mm-scroller-rev+.mm-scroller-rev{margin-top:20px}
 .mm-scroller-rev .mm-scroller-track{gap:20px}
@@ -612,8 +592,6 @@ html{scroll-behavior:smooth}
 .mm-testi-name{font-weight:800;font-size:16px}
 /* Karta klipu nie ma już gwiazdek — patrz komentarz w TestimonialCard. Klasa
    .mm-testi-stars celowo nie istnieje. */
-.mm-testi-paid{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;
-  color:#15803d;background:rgba(22,163,74,.12);border-radius:99px;padding:5px 11px}
 .mm-testi-tags{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   color:var(--mut);line-height:1.5}
 .mm-testi-story{font-size:13.5px;color:var(--mut);line-height:1.6}
@@ -627,12 +605,20 @@ html{scroll-behavior:smooth}
 
 /* Checklist beside the summary card. The right column is pinned to the card's
    own max-width so the gap between them stays put instead of growing with the
-   viewport. The card is a good 300px shorter than the list, so it is centred
-   against it rather than top-aligned: that splits the leftover height above and
-   below it instead of dropping it all underneath as one hole. */
+   viewport. The card stays centred against the list: in two columns they are
+   close in height, and in one column (981-1180px) the leftover splits above and
+   below instead of dropping underneath as one hole. */
 .mm-control-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;align-items:center;margin-top:32px}
 .mm-control-grid .mm-checks{max-width:none;margin:0}
 .mm-control-grid .mm-terms-slot{margin:0}
+/* Lista w dwóch kolumnach: w jednej była o ~300px wyższa od karty obok i strona
+   miała po prawej dziurę. Siedem kart = cztery rzędy, a ostatnia (nieparzysta)
+   bierze całą szerokość, żeby nie zostawiać pustej komórki. Karty w rzędzie
+   mają równą wysokość (stretch), więc krawędzie się nie schodkują. */
+@media(min-width:1181px){
+  .mm-control-grid .mm-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mm-control-grid .mm-checks>:last-child:nth-child(odd){grid-column:1/-1}
+}
 @media(max-width:980px){
   .mm-control-grid{grid-template-columns:1fr;gap:26px;max-width:760px;margin-left:auto;margin-right:auto}
   .mm-control-grid .mm-terms-slot{margin-top:4px}
@@ -1316,7 +1302,7 @@ html{scroll-behavior:smooth}
  * THANK YOU (/thank-you — src/pages/ThankYouPage.tsx)
  *
  * Everything structural is borrowed from above: .mm-wrap, .mm-section, .mm-h1,
- * .mm-btn, .mm-acc, .mm-testi-grid, .mm-reviews, .mm-rev-badge. What is left
+ * .mm-btn, .mm-acc, .mm-testi-grid, .mm-reviews. What is left
  * here is the page's own furniture — the video card, the official-channels
  * block, the two-column team panel and the reserved slots for artwork that does
  * not exist yet.
