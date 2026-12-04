@@ -44,7 +44,11 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'GET') return read(res, base, secret, token);
-  if (req.method === 'POST') return start(res, base, secret, token);
+  if (req.method === 'POST') {
+    let body = req.body || {};
+    if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+    return start(res, base, secret, token, body.consent_terms === true);
+  }
   res.status(405).json({ error: 'method' });
 }
 
@@ -113,7 +117,13 @@ async function read(res, base, secret, token) {
   res.status(200).json(out);
 }
 
-async function start(res, base, secret, token) {
+async function start(res, base, secret, token, zgoda) {
+  // Zakup jest umową z prop firmą: bez jej deklaracji (checkbox na PayPage)
+  // nie otwieramy kasy, a zgoda leci dalej, żeby PTF zapisał ją przy zamówieniu.
+  if (!zgoda) {
+    res.status(400).json({ error: 'Please accept the purchase declaration before paying.' });
+    return;
+  }
   // Sekret NIE otwiera tu niczego — `start` jest publiczne po tamtej stronie,
   // bo token JEST wstępem. Mówi tylko, kto kliknął, a od tego zależy jedno:
   // adres powrotu z kasy. Bez nagłówka Stripe odsyła klienta na domenę prop
@@ -125,7 +135,8 @@ async function start(res, base, secret, token) {
   try {
     odp = await fetch(`${base}/api/pay/${token}/start`, {
       method: 'POST',
-      headers: { 'x-partner-token': secret },
+      headers: { 'x-partner-token': secret, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ consent_terms: true }),
       signal: AbortSignal.timeout(START_TIMEOUT_MS),
     });
   } catch (err) {
